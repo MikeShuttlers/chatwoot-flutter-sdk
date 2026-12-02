@@ -96,12 +96,9 @@ class ChatwootRepositoryImpl extends ChatwootRepository {
 
       //refresh conversation
       final conversations = await clientService.getConversations();
-      final persistedConversation =
-          localStorage.conversationDao.getConversation()!;
-      final refreshedConversation = conversations.firstWhere(
-          (element) => element.id == persistedConversation.id,
-          orElse: () =>
-              persistedConversation //highly unlikely orElse will be called but still added it just in case
+      final persistedConversation = localStorage.conversationDao.getConversation()!;
+      final refreshedConversation = conversations.firstWhere((element) => element.id == persistedConversation.id,
+          orElse: () => persistedConversation //highly unlikely orElse will be called but still added it just in case
           );
       localStorage.conversationDao.saveConversation(refreshedConversation);
     } on ChatwootClientException catch (e) {
@@ -121,8 +118,7 @@ class ChatwootRepositoryImpl extends ChatwootRepository {
         listenForEvents();
       }
     } on ChatwootClientException catch (e) {
-      callbacks.onError?.call(
-          ChatwootClientException(e.cause, e.type, data: request.echoId));
+      callbacks.onError?.call(ChatwootClientException(e.cause, e.type, data: request.echoId));
     }
   }
 
@@ -135,8 +131,7 @@ class ChatwootRepositoryImpl extends ChatwootRepository {
     if (token == null) {
       return;
     }
-    clientService.startWebSocketConnection(
-        localStorage.contactDao.getContact()!.pubsubToken ?? "");
+    clientService.startWebSocketConnection(localStorage.contactDao.getContact()!.pubsubToken ?? "");
 
     final newSubscription = clientService.connection!.stream.listen((event) {
       ChatwootEvent chatwootEvent = ChatwootEvent.fromJson(jsonDecode(event));
@@ -150,45 +145,35 @@ class ChatwootRepositoryImpl extends ChatwootRepository {
         }
         _publishPresenceUpdates();
         callbacks.onConfirmedSubscription?.call();
-      } else if (chatwootEvent.message?.event ==
-          ChatwootEventMessageType.message_created) {
+      } else if (chatwootEvent.message?.event == ChatwootEventMessageType.message_created) {
         debugPrint("here comes message: $event");
         final message = chatwootEvent.message!.data!.getMessage();
         localStorage.messagesDao.saveMessage(message);
         if (message.isMine) {
-          callbacks.onMessageDelivered
-              ?.call(message, chatwootEvent.message!.data!.echoId!);
+          callbacks.onMessageDelivered?.call(message, chatwootEvent.message!.data!.echoId!);
         } else {
           callbacks.onMessageReceived?.call(message);
         }
-      } else if (chatwootEvent.message?.event ==
-          ChatwootEventMessageType.message_updated) {
+      } else if (chatwootEvent.message?.event == ChatwootEventMessageType.message_updated) {
         debugPrint("here comes the updated message: $event");
 
         final message = chatwootEvent.message!.data!.getMessage();
         localStorage.messagesDao.saveMessage(message);
 
         callbacks.onMessageUpdated?.call(message);
-      } else if (chatwootEvent.message?.event ==
-          ChatwootEventMessageType.conversation_typing_off) {
+      } else if (chatwootEvent.message?.event == ChatwootEventMessageType.conversation_typing_off) {
         callbacks.onConversationStoppedTyping?.call();
-      } else if (chatwootEvent.message?.event ==
-          ChatwootEventMessageType.conversation_typing_on) {
+      } else if (chatwootEvent.message?.event == ChatwootEventMessageType.conversation_typing_on) {
         callbacks.onConversationStartedTyping?.call();
-      } else if (chatwootEvent.message?.event ==
-              ChatwootEventMessageType.conversation_status_changed &&
+      } else if (chatwootEvent.message?.event == ChatwootEventMessageType.conversation_status_changed &&
           chatwootEvent.message?.data?.status == "resolved" &&
-          chatwootEvent.message?.data?.id ==
-              (localStorage.conversationDao.getConversation()?.id ?? 0)) {
+          chatwootEvent.message?.data?.id == (localStorage.conversationDao.getConversation()?.id ?? 0)) {
         //delete conversation result
         localStorage.conversationDao.deleteConversation();
         localStorage.messagesDao.clear();
         callbacks.onConversationResolved?.call();
-      } else if (chatwootEvent.message?.event ==
-          ChatwootEventMessageType.presence_update) {
-        final presenceStatuses =
-            (chatwootEvent.message!.data!.users as Map<dynamic, dynamic>)
-                .values;
+      } else if (chatwootEvent.message?.event == ChatwootEventMessageType.presence_update) {
+        final presenceStatuses = (chatwootEvent.message!.data!.users as Map<dynamic, dynamic>).values;
         final isOnline = presenceStatuses.contains("online");
         if (isOnline) {
           callbacks.onConversationIsOnline?.call();
@@ -225,8 +210,7 @@ class ChatwootRepositoryImpl extends ChatwootRepository {
   ///Send actions like user started typing
   @override
   void sendAction(ChatwootActionType action) {
-    clientService.sendAction(
-        localStorage.contactDao.getContact()!.pubsubToken ?? "", action);
+    clientService.sendAction(localStorage.contactDao.getContact()!.pubsubToken ?? "", action);
   }
 
   ///Publishes presence update to websocket channel at a 30 second interval

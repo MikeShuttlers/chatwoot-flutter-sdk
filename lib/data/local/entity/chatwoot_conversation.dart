@@ -29,14 +29,9 @@ class ChatwootConversation extends Equatable {
   @HiveField(3)
   final ChatwootContact contact;
 
-  ChatwootConversation(
-      {required this.id,
-      required this.inboxId,
-      required this.messages,
-      required this.contact});
+  ChatwootConversation({required this.id, required this.inboxId, required this.messages, required this.contact});
 
-  factory ChatwootConversation.fromJson(Map<String, dynamic> json) =>
-      _$ChatwootConversationFromJson(json);
+  factory ChatwootConversation.fromJson(Map<String, dynamic> json) => _$ChatwootConversationFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChatwootConversationToJson(this);
 

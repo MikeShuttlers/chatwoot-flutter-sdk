@@ -55,11 +55,9 @@ class ChatwootL10n extends ChatL10n {
       this.and = "and",
       this.isTyping = "is typing...",
       this.others = "others",
-      this.unreadMessagesLabel = "Your ticket has been marked as resolved"
-    })
+      this.unreadMessagesLabel = "Your ticket has been marked as resolved"})
       : super(
-            attachmentButtonAccessibilityLabel:
-                attachmentButtonAccessibilityLabel,
+            attachmentButtonAccessibilityLabel: attachmentButtonAccessibilityLabel,
             emptyChatPlaceholder: emptyChatPlaceholder,
             fileButtonAccessibilityLabel: fileButtonAccessibilityLabel,
             inputPlaceholder: inputPlaceholder,
@@ -67,6 +65,5 @@ class ChatwootL10n extends ChatL10n {
             and: and,
             isTyping: isTyping,
             others: others,
-            unreadMessagesLabel: unreadMessagesLabel
-      );
+            unreadMessagesLabel: unreadMessagesLabel);
 }

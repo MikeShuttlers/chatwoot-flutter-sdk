@@ -24,8 +24,7 @@ String getMessage(String data) {
   return data.replaceAll(WOOT_PREFIX, '');
 }
 
-String generateScripts(
-    {ChatwootUser? user, String? locale, dynamic customAttributes}) {
+String generateScripts({ChatwootUser? user, String? locale, dynamic customAttributes}) {
   String script = '';
   if (user != null) {
     final userObject = {
@@ -36,10 +35,7 @@ String generateScripts(
     script += createWootPostMessage(userObject);
   }
   if (locale != null) {
-    final localeObject = {
-      "event": PostMessageEvents.SET_LOCALE,
-      "locale": locale
-    };
+    final localeObject = {"event": PostMessageEvents.SET_LOCALE, "locale": locale};
     script += createWootPostMessage(localeObject);
   }
   if (customAttributes != null) {
@@ -52,8 +48,14 @@ String generateScripts(
   return script;
 }
 
-// v10+ migrates legacy EncryptedSharedPreferences data automatically.
-const secureStorage = FlutterSecureStorage();
+// Kept although deprecated: the stored conversation token (`cwCookie`) was
+// written with these options, and flutter_secure_storage 10 migrates it on
+// first read. Drop it with flutter_secure_storage 11, which removes it.
+const _androidOptions = AndroidOptions(
+  // ignore: deprecated_member_use
+  encryptedSharedPreferences: true,
+);
+final secureStorage = new FlutterSecureStorage(aOptions: _androidOptions);
 const cookieKey = 'cwCookie';
 
 class StoreHelper {
@@ -64,5 +66,17 @@ class StoreHelper {
 
   static storeCookie(value) async {
     await secureStorage.write(key: cookieKey, value: value);
+  }
+
+  /// Shuttlers patch: deletes the stored conversation token.
+  ///
+  /// Without this the token outlives a sign-out, and the next person on the
+  /// phone opens the previous person's conversation (the widget URL carries
+  /// it as `cw_conversation`). Called from `ShuttlersChatwoot.signOut()` in
+  /// `packages/chatwoot`. It goes through [secureStorage] rather than a fresh
+  /// `FlutterSecureStorage`, because the Android options it was written with
+  /// decide where the value lives.
+  static Future<void> clearCookie() async {
+    await secureStorage.delete(key: cookieKey);
   }
 }

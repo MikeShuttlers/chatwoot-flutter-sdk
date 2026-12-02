@@ -15,11 +15,5 @@ class ChatwootParameters extends Equatable {
       this.userIdentifier});
 
   @override
-  List<Object?> get props => [
-        isPersistenceEnabled,
-        baseUrl,
-        clientInstanceKey,
-        inboxIdentifier,
-        userIdentifier
-      ];
+  List<Object?> get props => [isPersistenceEnabled, baseUrl, clientInstanceKey, inboxIdentifier, userIdentifier];
 }

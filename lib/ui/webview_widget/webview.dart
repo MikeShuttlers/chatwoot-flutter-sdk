@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:chatwoot_flutter_sdk/chatwoot_sdk.dart';
+import 'package:chatwoot_flutter_sdk/ui/webview_widget/network_logging.dart';
 import 'package:chatwoot_flutter_sdk/ui/webview_widget/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import 'package:webview_flutter_android/webview_flutter_android.dart'
-    as webview_flutter_android;
+import 'package:webview_flutter_android/webview_flutter_android.dart' as webview_flutter_android;
 import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
 
 ///Chatwoot webview widget
@@ -39,6 +39,9 @@ class Webview extends StatefulWidget {
   /// Whether to show the close button in the chat widget
   final bool showCloseButton;
 
+  /// See [ChatwootWidget.onNetworkEvent]
+  final void Function(ChatwootNetworkEvent)? onNetworkEvent;
+
   Webview(
       {Key? key,
       required String websiteToken,
@@ -51,14 +54,13 @@ class Webview extends StatefulWidget {
       this.onLoadStarted,
       this.onLoadProgress,
       this.onLoadCompleted,
+      this.onNetworkEvent,
       this.showCloseButton = false})
       : super(key: key) {
     this.baseUrl = baseUrl;
-    widgetUrl =
-        "${baseUrl}/widget?website_token=${websiteToken}&locale=${locale}";
+    widgetUrl = "${baseUrl}/widget?website_token=${websiteToken}&locale=${locale}";
 
-    injectedJavaScript = generateScripts(
-        user: user, locale: locale, customAttributes: customAttributes);
+    injectedJavaScript = generateScripts(user: user, locale: locale, customAttributes: customAttributes);
   }
 
   @override
@@ -87,9 +89,16 @@ class _WebviewState extends State<Webview> {
                 widget.onLoadProgress?.call(progress);
               },
               onPageStarted: (String url) {
+                print('onPageStarted Chatwoot Url $url');
+                // Wrap fetch/XHR/WebSocket as early as possible. The script is
+                // self-guarding, so re-injecting on a later navigation is safe.
+                if (widget.onNetworkEvent != null) {
+                  _controller?.runJavaScript(kNetworkLoggingScript);
+                }
                 widget.onLoadStarted?.call();
               },
               onPageFinished: (String url) async {
+                print('onPageFinished Chatwoot Url $url');
                 widget.onLoadCompleted?.call();
               },
               onWebResourceError: (WebResourceError error) {},
@@ -99,8 +108,7 @@ class _WebviewState extends State<Webview> {
               },
             ),
           )
-          ..addJavaScriptChannel("ReactNativeWebView",
-              onMessageReceived: (JavaScriptMessage jsMessage) {
+          ..addJavaScriptChannel("ReactNativeWebView", onMessageReceived: (JavaScriptMessage jsMessage) {
             debugPrint("Chatwoot message received: ${jsMessage.message}");
             final message = getMessage(jsMessage.message);
             if (isJsonString(message)) {
@@ -119,18 +127,26 @@ class _WebviewState extends State<Webview> {
           })
           ..loadRequest(Uri.parse(webviewUrl));
 
+        // Registered after construction but before the first frame paints.
+        // Chatwoot's own console output flows through here too, so anything
+        // that is not one of our tagged lines is ignored by tryParse.
+        final onNetworkEvent = widget.onNetworkEvent;
+        if (onNetworkEvent != null) {
+          _controller!.setOnConsoleMessage((JavaScriptConsoleMessage consoleMessage) {
+            final event = ChatwootNetworkEvent.tryParse(consoleMessage.message);
+            if (event != null) onNetworkEvent(event);
+          });
+        }
+
         // Platform-specific configurations
         if (Platform.isAndroid && widget.onAttachFile != null) {
-          final androidController = _controller!.platform
-              as webview_flutter_android.AndroidWebViewController;
-          androidController
-              .setOnShowFileSelector((_) => widget.onAttachFile!.call());
+          final androidController = _controller!.platform as webview_flutter_android.AndroidWebViewController;
+          androidController.setOnShowFileSelector((_) => widget.onAttachFile!.call());
         }
 
         if (Platform.isIOS) {
           // iOS-specific configuration for better Chatwoot WebView compatibility
-          final wkWebViewController =
-              _controller!.platform as WebKitWebViewController;
+          final wkWebViewController = _controller!.platform as WebKitWebViewController;
 
           // Set user agent to ensure proper Chatwoot rendering
           wkWebViewController.setUserAgent(
@@ -142,8 +158,6 @@ class _WebviewState extends State<Webview> {
 
   @override
   Widget build(BuildContext context) {
-    return _controller != null
-        ? WebViewWidget(controller: _controller!)
-        : SizedBox();
+    return _controller != null ? WebViewWidget(controller: _controller!) : SizedBox();
   }
 }

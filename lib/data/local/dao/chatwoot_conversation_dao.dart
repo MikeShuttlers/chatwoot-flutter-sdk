@@ -10,10 +10,7 @@ abstract class ChatwootConversationDao {
 }
 
 //Only used when persistence is enabled
-enum ChatwootConversationBoxNames {
-  CONVERSATIONS,
-  CLIENT_INSTANCE_TO_CONVERSATIONS
-}
+enum ChatwootConversationBoxNames { CONVERSATIONS, CLIENT_INSTANCE_TO_CONVERSATIONS }
 
 class PersistedChatwootConversationDao extends ChatwootConversationDao {
   //box containing all persisted conversations
@@ -25,23 +22,18 @@ class PersistedChatwootConversationDao extends ChatwootConversationDao {
   final String _clientInstanceKey;
 
   PersistedChatwootConversationDao(
-      this._box,
-      this._clientInstanceIdToConversationIdentifierBox,
-      this._clientInstanceKey);
+      this._box, this._clientInstanceIdToConversationIdentifierBox, this._clientInstanceKey);
 
   @override
   Future<void> deleteConversation() async {
-    final conversationIdentifier =
-        _clientInstanceIdToConversationIdentifierBox.get(_clientInstanceKey);
-    await _clientInstanceIdToConversationIdentifierBox
-        .delete(_clientInstanceKey);
+    final conversationIdentifier = _clientInstanceIdToConversationIdentifierBox.get(_clientInstanceKey);
+    await _clientInstanceIdToConversationIdentifierBox.delete(_clientInstanceKey);
     await _box.delete(conversationIdentifier);
   }
 
   @override
   Future<void> saveConversation(ChatwootConversation conversation) async {
-    await _clientInstanceIdToConversationIdentifierBox.put(
-        _clientInstanceKey, conversation.id.toString());
+    await _clientInstanceIdToConversationIdentifierBox.put(_clientInstanceKey, conversation.id.toString());
     await _box.put(conversation.id, conversation);
   }
 
@@ -51,10 +43,8 @@ class PersistedChatwootConversationDao extends ChatwootConversationDao {
       return null;
     }
 
-    final conversationidentifierString =
-        _clientInstanceIdToConversationIdentifierBox.get(_clientInstanceKey);
-    final conversationIdentifier =
-        int.tryParse(conversationidentifierString ?? "");
+    final conversationidentifierString = _clientInstanceIdToConversationIdentifierBox.get(_clientInstanceKey);
+    final conversationIdentifier = int.tryParse(conversationidentifierString ?? "");
 
     if (conversationIdentifier == null) {
       return null;
@@ -67,11 +57,8 @@ class PersistedChatwootConversationDao extends ChatwootConversationDao {
   Future<void> onDispose() async {}
 
   static Future<void> openDB() async {
-    await Hive.openBox<ChatwootConversation>(
-        ChatwootConversationBoxNames.CONVERSATIONS.toString());
-    await Hive.openBox<String>(ChatwootConversationBoxNames
-        .CLIENT_INSTANCE_TO_CONVERSATIONS
-        .toString());
+    await Hive.openBox<ChatwootConversation>(ChatwootConversationBoxNames.CONVERSATIONS.toString());
+    await Hive.openBox<String>(ChatwootConversationBoxNames.CLIENT_INSTANCE_TO_CONVERSATIONS.toString());
   }
 
   @override

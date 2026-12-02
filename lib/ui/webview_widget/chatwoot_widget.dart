@@ -1,4 +1,5 @@
 import 'package:chatwoot_flutter_sdk/data/local/entity/chatwoot_user.dart';
+import 'package:chatwoot_flutter_sdk/ui/webview_widget/network_logging.dart';
 import 'package:chatwoot_flutter_sdk/ui/webview_widget/webview.dart';
 import 'package:flutter/material.dart';
 
@@ -38,6 +39,11 @@ class ChatwootWidget extends StatefulWidget {
   ///Whether to show the close button in the chat widget
   final bool showCloseButton;
 
+  ///Fired for each network call the Chatwoot widget makes inside the webview.
+  ///Observational only — reported over the JS console, so it carries method,
+  ///URL, status and duration but never request or response bodies.
+  final void Function(ChatwootNetworkEvent)? onNetworkEvent;
+
   ChatwootWidget(
       {Key? key,
       required this.websiteToken,
@@ -50,6 +56,7 @@ class ChatwootWidget extends StatefulWidget {
       this.onLoadStarted,
       this.onLoadProgress,
       this.onLoadCompleted,
+      this.onNetworkEvent,
       this.showCloseButton = true})
       : super(key: key);
 
@@ -77,6 +84,7 @@ class _ChatwootWidgetState extends State<ChatwootWidget> {
       onLoadCompleted: widget.onLoadCompleted,
       onLoadProgress: widget.onLoadProgress,
       showCloseButton: widget.showCloseButton,
+      onNetworkEvent: widget.onNetworkEvent,
     );
   }
 }

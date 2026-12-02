@@ -15,8 +15,7 @@ class ChatwootNewMessageRequest extends Equatable {
   @override
   List<Object> get props => [content, echoId];
 
-  factory ChatwootNewMessageRequest.fromJson(Map<String, dynamic> json) =>
-      _$ChatwootNewMessageRequestFromJson(json);
+  factory ChatwootNewMessageRequest.fromJson(Map<String, dynamic> json) => _$ChatwootNewMessageRequestFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChatwootNewMessageRequestToJson(this);
 }

@@ -19,8 +19,7 @@ class ChatwootEvent {
 
   ChatwootEvent({this.type, this.message, this.identifier});
 
-  factory ChatwootEvent.fromJson(Map<String, dynamic> json) =>
-      _$ChatwootEventFromJson(json);
+  factory ChatwootEvent.fromJson(Map<String, dynamic> json) => _$ChatwootEventFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChatwootEventToJson(this);
 }
@@ -47,8 +46,7 @@ class ChatwootEventMessage {
 
   ChatwootEventMessage({this.data, this.event});
 
-  factory ChatwootEventMessage.fromJson(Map<String, dynamic> json) =>
-      _$ChatwootEventMessageFromJson(json);
+  factory ChatwootEventMessage.fromJson(Map<String, dynamic> json) => _$ChatwootEventMessageFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChatwootEventMessageToJson(this);
 }
@@ -137,8 +135,7 @@ class ChatwootEventMessageData {
       this.senderId,
       this.users});
 
-  factory ChatwootEventMessageData.fromJson(Map<String, dynamic> json) =>
-      _$ChatwootEventMessageDataFromJson(json);
+  factory ChatwootEventMessageData.fromJson(Map<String, dynamic> json) => _$ChatwootEventMessageDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChatwootEventMessageDataToJson(this);
 
@@ -167,11 +164,9 @@ class ChatwootEventMessageUser extends Equatable {
   @HiveField(3)
   final String? thumbnail;
 
-  ChatwootEventMessageUser(
-      {this.id, this.avatarUrl, this.name, this.thumbnail});
+  ChatwootEventMessageUser({this.id, this.avatarUrl, this.name, this.thumbnail});
 
-  factory ChatwootEventMessageUser.fromJson(Map<String, dynamic> json) =>
-      _$ChatwootEventMessageUserFromJson(json);
+  factory ChatwootEventMessageUser.fromJson(Map<String, dynamic> json) => _$ChatwootEventMessageUserFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChatwootEventMessageUserToJson(this);
 

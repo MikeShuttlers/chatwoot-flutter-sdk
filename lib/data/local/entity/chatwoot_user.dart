@@ -40,20 +40,12 @@ class ChatwootUser extends Equatable {
   @HiveField(5)
   final dynamic customAttributes;
 
-  ChatwootUser(
-      {this.identifier,
-      this.identifierHash,
-      this.name,
-      this.email,
-      this.avatarUrl,
-      this.customAttributes});
+  ChatwootUser({this.identifier, this.identifierHash, this.name, this.email, this.avatarUrl, this.customAttributes});
 
   @override
-  List<Object?> get props =>
-      [identifier, identifierHash, name, email, avatarUrl, customAttributes];
+  List<Object?> get props => [identifier, identifierHash, name, email, avatarUrl, customAttributes];
 
-  factory ChatwootUser.fromJson(Map<String, dynamic> json) =>
-      _$ChatwootUserFromJson(json);
+  factory ChatwootUser.fromJson(Map<String, dynamic> json) => _$ChatwootUserFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChatwootUserToJson(this);
 }

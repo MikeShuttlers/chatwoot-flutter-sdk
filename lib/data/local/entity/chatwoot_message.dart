@@ -71,23 +71,13 @@ class ChatwootMessage extends Equatable {
       required this.attachments,
       required this.sender});
 
-  factory ChatwootMessage.fromJson(Map<String, dynamic> json) =>
-      _$ChatwootMessageFromJson(json);
+  factory ChatwootMessage.fromJson(Map<String, dynamic> json) => _$ChatwootMessageFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChatwootMessageToJson(this);
 
   @override
-  List<Object?> get props => [
-        id,
-        content,
-        messageType,
-        contentType,
-        contentAttributes,
-        createdAt,
-        conversationId,
-        attachments,
-        sender
-      ];
+  List<Object?> get props =>
+      [id, content, messageType, contentType, contentAttributes, createdAt, conversationId, attachments, sender];
 }
 
 int idFromJson(value) {

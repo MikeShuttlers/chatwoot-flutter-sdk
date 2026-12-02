@@ -9,8 +9,7 @@ class ChatwootActionData {
 
   ChatwootActionData({required this.action});
 
-  factory ChatwootActionData.fromJson(Map<String, dynamic> json) =>
-      _$ChatwootActionDataFromJson(json);
+  factory ChatwootActionData.fromJson(Map<String, dynamic> json) => _$ChatwootActionDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChatwootActionDataToJson(this);
 }
