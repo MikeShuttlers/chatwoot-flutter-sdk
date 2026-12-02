@@ -23,21 +23,18 @@ class PersistedChatwootContactDao extends ChatwootContactDao {
 
   final String _clientInstanceKey;
 
-  PersistedChatwootContactDao(this._box,
-      this._clientInstanceIdToContactIdentifierBox, this._clientInstanceKey);
+  PersistedChatwootContactDao(this._box, this._clientInstanceIdToContactIdentifierBox, this._clientInstanceKey);
 
   @override
   Future<void> deleteContact() async {
-    final contactIdentifier =
-        _clientInstanceIdToContactIdentifierBox.get(_clientInstanceKey);
+    final contactIdentifier = _clientInstanceIdToContactIdentifierBox.get(_clientInstanceKey);
     await _clientInstanceIdToContactIdentifierBox.delete(_clientInstanceKey);
     await _box.delete(contactIdentifier);
   }
 
   @override
   Future<void> saveContact(ChatwootContact contact) async {
-    await _clientInstanceIdToContactIdentifierBox.put(
-        _clientInstanceKey, contact.contactIdentifier!);
+    await _clientInstanceIdToContactIdentifierBox.put(_clientInstanceKey, contact.contactIdentifier!);
     await _box.put(contact.contactIdentifier, contact);
   }
 
@@ -47,8 +44,7 @@ class PersistedChatwootContactDao extends ChatwootContactDao {
       return null;
     }
 
-    final contactIdentifier =
-        _clientInstanceIdToContactIdentifierBox.get(_clientInstanceKey);
+    final contactIdentifier = _clientInstanceIdToContactIdentifierBox.get(_clientInstanceKey);
 
     if (contactIdentifier == null) {
       return null;
@@ -66,10 +62,8 @@ class PersistedChatwootContactDao extends ChatwootContactDao {
   }
 
   static Future<void> openDB() async {
-    await Hive.openBox<ChatwootContact>(
-        ChatwootContactBoxNames.CONTACTS.toString());
-    await Hive.openBox<String>(
-        ChatwootContactBoxNames.CLIENT_INSTANCE_TO_CONTACTS.toString());
+    await Hive.openBox<ChatwootContact>(ChatwootContactBoxNames.CONTACTS.toString());
+    await Hive.openBox<String>(ChatwootContactBoxNames.CLIENT_INSTANCE_TO_CONTACTS.toString());
   }
 }
 

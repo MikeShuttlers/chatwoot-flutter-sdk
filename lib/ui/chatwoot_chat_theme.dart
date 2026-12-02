@@ -116,35 +116,30 @@ class ChatwootChatTheme extends ChatTheme {
     EdgeInsets? attachmentButtonMargin,
     EdgeInsets dateDividerMargin = const EdgeInsets.all(8),
     Color inputSurfaceTintColor = Colors.blueAccent,
-    double inputElevation= 0,
+    double inputElevation = 0,
     EdgeInsets inputMargin = const EdgeInsets.all(8),
-    EdgeInsets inputPadding= const EdgeInsets.all(8),
-    InputDecoration inputTextDecoration= const InputDecoration(),
-    double messageInsetsHorizontal= 8,
-    double messageInsetsVertical= 8,
-    double messageMaxWidth= 500,
-    TextStyle receivedEmojiMessageTextStyle= const TextStyle(),
-    EdgeInsets sendButtonMargin= const EdgeInsets.all(8),
-    TextStyle sentEmojiMessageTextStyle= const TextStyle(),
-    EdgeInsets statusIconPadding= const EdgeInsets.all(8),
-    SystemMessageTheme systemMessageTheme= const SystemMessageTheme(
-        margin: const EdgeInsets.all(8),
-        textStyle: const TextStyle()
-    ),
-    TypingIndicatorTheme typingIndicatorTheme= const TypingIndicatorTheme(
+    EdgeInsets inputPadding = const EdgeInsets.all(8),
+    InputDecoration inputTextDecoration = const InputDecoration(),
+    double messageInsetsHorizontal = 8,
+    double messageInsetsVertical = 8,
+    double messageMaxWidth = 500,
+    TextStyle receivedEmojiMessageTextStyle = const TextStyle(),
+    EdgeInsets sendButtonMargin = const EdgeInsets.all(8),
+    TextStyle sentEmojiMessageTextStyle = const TextStyle(),
+    EdgeInsets statusIconPadding = const EdgeInsets.all(8),
+    SystemMessageTheme systemMessageTheme =
+        const SystemMessageTheme(margin: const EdgeInsets.all(8), textStyle: const TextStyle()),
+    TypingIndicatorTheme typingIndicatorTheme = const TypingIndicatorTheme(
         animatedCirclesColor: CHATWOOT_COLOR_PRIMARY,
         animatedCircleSize: 8,
         bubbleBorder: const BorderRadius.all(const Radius.circular(8)),
         bubbleColor: CHATWOOT_COLOR_PRIMARY,
         countAvatarColor: CHATWOOT_COLOR_PRIMARY,
         countTextColor: NEUTRAL_7,
-        multipleUserTextStyle: const TextStyle()
-    ),
-    UnreadHeaderTheme unreadHeaderTheme= const UnreadHeaderTheme(
-        color: CHATWOOT_COLOR_PRIMARY,
-        textStyle: const TextStyle()
-    ),
-    Color userAvatarImageBackgroundColor= Colors.grey,
+        multipleUserTextStyle: const TextStyle()),
+    UnreadHeaderTheme unreadHeaderTheme =
+        const UnreadHeaderTheme(color: CHATWOOT_COLOR_PRIMARY, textStyle: const TextStyle()),
+    Color userAvatarImageBackgroundColor = Colors.grey,
   }) : super(
           attachmentButtonIcon: attachmentButtonIcon,
           backgroundColor: backgroundColor,
@@ -163,8 +158,7 @@ class ChatwootChatTheme extends ChatTheme {
           receivedMessageBodyTextStyle: receivedMessageBodyTextStyle,
           receivedMessageCaptionTextStyle: receivedMessageCaptionTextStyle,
           receivedMessageDocumentIconColor: receivedMessageDocumentIconColor,
-          receivedMessageLinkDescriptionTextStyle:
-              receivedMessageLinkDescriptionTextStyle,
+          receivedMessageLinkDescriptionTextStyle: receivedMessageLinkDescriptionTextStyle,
           receivedMessageLinkTitleTextStyle: receivedMessageLinkTitleTextStyle,
           secondaryColor: secondaryColor,
           seenIcon: seenIcon,
@@ -173,8 +167,7 @@ class ChatwootChatTheme extends ChatTheme {
           sentMessageBodyTextStyle: sentMessageBodyTextStyle,
           sentMessageCaptionTextStyle: sentMessageCaptionTextStyle,
           sentMessageDocumentIconColor: sentMessageDocumentIconColor,
-          sentMessageLinkDescriptionTextStyle:
-              sentMessageLinkDescriptionTextStyle,
+          sentMessageLinkDescriptionTextStyle: sentMessageLinkDescriptionTextStyle,
           sentMessageLinkTitleTextStyle: sentMessageLinkTitleTextStyle,
           userAvatarNameColors: userAvatarNameColors,
           userAvatarTextStyle: userAvatarTextStyle,

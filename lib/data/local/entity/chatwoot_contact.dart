@@ -42,8 +42,7 @@ class ChatwootContact extends Equatable {
     required this.email,
   });
 
-  factory ChatwootContact.fromJson(Map<String, dynamic> json) =>
-      _$ChatwootContactFromJson(json);
+  factory ChatwootContact.fromJson(Map<String, dynamic> json) => _$ChatwootContactFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChatwootContactToJson(this);
 

@@ -17,8 +17,7 @@ class ChatwootAction {
 
   ChatwootAction({required this.identifier, this.data, required this.command});
 
-  factory ChatwootAction.fromJson(Map<String, dynamic> json) =>
-      _$ChatwootActionFromJson(json);
+  factory ChatwootAction.fromJson(Map<String, dynamic> json) => _$ChatwootActionFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChatwootActionToJson(this);
 }
